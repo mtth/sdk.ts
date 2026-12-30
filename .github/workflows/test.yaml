@@ -6,28 +6,48 @@ on:
         required: false
         type: number
         default: 3
+      node-versions:
+        description: JSON array of Node versions, defaulting to mise
+        required: false
+        type: string
+        default: '[""]'
       test-command:
         required: false
         type: string
         default: 'pnpm test'
-    outputs:
-      new-version:
-        value: ${{ jobs.tag.outputs.new-version }}
-      new-major-version:
-        value: ${{ jobs.tag.outputs.new-major-version }}
+      type-check-command:
+        required: false
+        type: string
 jobs:
   test:
     name: Test
     timeout-minutes: ${{ inputs.timeout-minutes }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions) }}
     permissions:
       contents: read
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+      - name: Check out setup at the workflow revision
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .sdk-actions
+          sparse-checkout: .github/actions/setup
+          persist-credentials: false
       - name: Set up
-        uses: mtth/sdk.ts/.github/actions/setup@main
+        uses: ./.sdk-actions/.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
       - name: Lint
         run: pnpm run lint
       - name: Test
         run: ${{ inputs.test-command }}
+      - name: Check types
+        if: inputs.type-check-command != ''
+        run: ${{ inputs.type-check-command }}

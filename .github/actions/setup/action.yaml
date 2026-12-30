@@ -19,8 +19,4 @@ runs:
         restore-keys: pnpm-store-${{ runner.os }}-
     - name: Install
       shell: bash
-      run: pnpm install --ignore-scripts
-    - name: Build
-      if: inputs.ignore-scripts == 'false'
-      shell: bash
-      run: pnpm rebuild -r
+      run: pnpm install --ignore-scripts=${{ inputs.ignore-scripts == 'true' }}

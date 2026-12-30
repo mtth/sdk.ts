@@ -4,7 +4,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://github.com/mtth/sdk.ts.git"
   },
   "author": "Matthieu Monsch <mtth@apache.org>",
   "license": "UNLICENSED",

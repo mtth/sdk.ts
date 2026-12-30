@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://github.com/mtth/sdk.ts.git"
   },
   "description": "Shared linting config",
   "keywords": [

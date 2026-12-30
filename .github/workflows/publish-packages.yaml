@@ -30,7 +30,7 @@ jobs:
       - name: Set version
         run: |
           version=${VERSION_OR_TAG#v}
-          pnpm -r exec pnpm version "$version"
+          pnpm -r --filter '!.' version "$version"
         env:
           VERSION_OR_TAG: ${{ inputs.version }}
       - name: Set up Node for NPM registry

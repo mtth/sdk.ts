@@ -1,22 +1,45 @@
 name: Setup
+description: Install the caller's tools and locked dependencies
 inputs:
+  node-version:
+    description: Override the Node version selected by mise
+    required: false
   ignore-scripts:
+    description: Skip lifecycle scripts during installation
     required: false
     default: 'false'
 runs:
   using: composite
   steps:
     - name: Set up mise
-      uses: jdx/mise-action@v3
-    - name: Get pnpm store directory
-      shell: bash
-      run: echo "PNPM_STORE_PATH=$(pnpm store path --silent)" >>"$GITHUB_ENV"
-    - name: Cache pnpm store
-      uses: actions/cache@v4
+      uses: jdx/mise-action@v5
+    - name: Override Node
+      if: inputs.node-version != ''
+      uses: actions/setup-node@v7
       with:
-        path: ${{ env.PNPM_STORE_PATH }}
+        node-version: ${{ inputs.node-version }}
+        package-manager-cache: false
+    - name: Read package manager
+      id: manager
+      shell: bash
+      run: |
+        node -p '"pnpm=" + Boolean(require("./package.json").packageManager?.startsWith("pnpm@"))' >>"$GITHUB_OUTPUT"
+    - name: Install pinned pnpm
+      if: steps.manager.outputs.pnpm == 'true'
+      uses: pnpm/action-setup@v6
+    - name: Check tools
+      id: tools
+      shell: bash
+      run: |
+        node --version
+        pnpm --version
+        echo "store=$(pnpm store path --silent)" >>"$GITHUB_OUTPUT"
+    - name: Cache pnpm store
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.tools.outputs.store }}
         key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: pnpm-store-${{ runner.os }}-
     - name: Install
       shell: bash
-      run: pnpm install --ignore-scripts=${{ inputs.ignore-scripts == 'true' }}
+      run: pnpm install --frozen-lockfile --ignore-scripts=${{ inputs.ignore-scripts == 'true' }}

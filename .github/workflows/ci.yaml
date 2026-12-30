@@ -3,6 +3,8 @@ on:
   push:
     tags:
       - 'v**'
+permissions:
+  contents: read
 jobs:
   test:
     name: Test
@@ -10,9 +12,26 @@ jobs:
   publish:
     name: Publish
     needs: test
-    uses: ./.github/workflows/publish-packages.yaml
-    secrets: inherit
-    with:
-      version: ${{ github.ref_name }}
-      publish-command: |
-        pnpm -r exec pnpm publish --no-git-checks --access public
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [eslint-plugin, prettier-typescript, tsconfig]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Publish with npm trusted publishing
+        working-directory: packages/configs/${{ matrix.config }}
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          npm pkg set version="${TAG#v}"
+          npm publish --access public --ignore-scripts

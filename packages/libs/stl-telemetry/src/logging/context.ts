@@ -9,8 +9,8 @@ export function contextLogValues(ctx: otel.SpanContext): unknown {
     : undefined;
 }
 
-// Key used to store log level within the trace state.
-const LOG_LEVEL_TRACE_STATE_KEY = 'opv.ll';
+// Trace state keys cannot contain periods.
+const LOG_LEVEL_TRACE_STATE_KEY = 'mtth-ll';
 
 /**
  * Returns the currently (or from the input context) active log leven number, if

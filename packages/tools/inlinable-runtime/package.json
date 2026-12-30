@@ -30,6 +30,6 @@
     "watch": "tsc -b -w src test"
   },
   "dependencies": {
-    "fflate": "^0.8.2"
+    "fflate": "^0.8.4"
   }
 }

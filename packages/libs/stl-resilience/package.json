@@ -32,7 +32,7 @@
     "@mtth/stl-settings": "workspace:*",
     "@mtth/stl-telemetry": "workspace:*",
     "@mtth/stl-utils": "workspace:*",
-    "@opentelemetry/resources": "^2.5.1",
+    "@opentelemetry/resources": "^2.12.2",
     "luxon": "^3.7.2",
     "p-retry": "^7.1.1"
   },
@@ -42,7 +42,7 @@
   "devDependencies": {
     "@mtth/inlinable": "workspace:*",
     "@opentelemetry/api": "~1.9.0",
-    "@opentelemetry/sdk-trace-node": "^2.5.1",
+    "@opentelemetry/sdk-trace-node": "^2.12.2",
     "@types/luxon": "^3.7.6"
   }
 }

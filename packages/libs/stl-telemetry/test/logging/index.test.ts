@@ -165,11 +165,13 @@ describe('logger provider', () => {
   });
 
   test('context level overrides', () => {
+    const state = sut.settingLogLevel(new TraceState(), 'debug');
+    expect(state.serialize()).toBe('mtth-ll=20');
     const ctx: otel.SpanContext = {
       traceId: '11223344556677889900aabbccddeeff',
       spanId: '1234567890abcdef',
       traceFlags: 0,
-      traceState: sut.settingLogLevel(new TraceState(), 'debug'),
+      traceState: new TraceState(state.serialize()),
     };
     const arr = withProvider('info', (p) => {
       const log = p.logger({name: 't5'});

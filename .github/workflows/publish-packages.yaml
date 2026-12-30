@@ -22,9 +22,17 @@ jobs:
       contents: read
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+      - name: Check out setup at the workflow revision
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .sdk-actions
+          sparse-checkout: .github/actions/setup
+          persist-credentials: false
       - name: Set up
-        uses: mtth/sdk.ts/.github/actions/setup@main
+        uses: ./.sdk-actions/.github/actions/setup
         with:
           ignore-scripts: true
       - name: Set version
@@ -34,7 +42,7 @@ jobs:
         env:
           VERSION_OR_TAG: ${{ inputs.version }}
       - name: Set up Node for NPM registry
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24' # TODO: Align with mise version.
           registry-url: 'https://registry.npmjs.org'

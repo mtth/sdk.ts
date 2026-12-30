@@ -41,3 +41,22 @@ The fixture tests the invocation without changing avsc.
 GitHub PRs and release tags use the default invocation. Forgejo independently
 tests PRs and main, versions packages, publishes to its own registry and syncs
 releases to GitHub. Keep GitHub workflow changes on the mirror.
+
+## npm releases
+
+On a v-prefixed tag, ci.yaml tests the SDK and publishes only the three
+standalone packages in its config matrix. They need no build or workspace
+dependency rewriting. The runner sets the version from the tag and points the
+npm repository metadata at the GitHub mirror for provenance.
+
+For each of `@mtth/eslint-plugin`, `@mtth/prettier-typescript` and
+`@mtth/tsconfig`, configure npm trusted publishing for GitHub Actions,
+repository `mtth/sdk.ts`, workflow `ci.yaml`, no environment. Allow direct
+publish. The workflow does not manage dist-tags or use NPM_TOKEN.
+
+The separate publish-packages.yaml workflow remains available for callers
+using a token and a custom publish command. SDK releases no longer call it.
+
+[GitHub run 52675249342](https://github.com/mtth/sdk.ts/actions/runs/52675249342)
+passed SDK tests and npm publish dry runs for exactly these three packages at
+0.10.4. The dry run omitted OIDC permission and did not verify registry access.

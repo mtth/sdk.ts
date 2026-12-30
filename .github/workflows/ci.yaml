@@ -33,6 +33,5 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          # npm provenance must point to the repository running this workflow.
-          npm pkg set version="${TAG#v}" repository.url="git+https://github.com/$GITHUB_REPOSITORY.git"
+          npm pkg set version="${TAG#v}"
           npm publish --access public --ignore-scripts

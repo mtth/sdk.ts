@@ -46,8 +46,8 @@ releases to GitHub. Keep GitHub workflow changes on the mirror.
 
 On a v-prefixed tag, ci.yaml tests the SDK and publishes only the three
 standalone packages in its config matrix. They need no build or workspace
-dependency rewriting. The runner sets the version from the tag and points the
-npm repository metadata at the GitHub mirror for provenance.
+dependency rewriting. The runner sets the version from the tag. The Forgejo sync
+hook sets the repository URL to the GitHub mirror for npm provenance.
 
 For each of `@mtth/eslint-plugin`, `@mtth/prettier-typescript` and
 `@mtth/tsconfig`, configure npm trusted publishing for GitHub Actions,

@@ -105,11 +105,7 @@ export const raceLossErrorCodes: ReadonlySet<ErrorCode> = new Set([
 ]);
 
 export type RaceStatus =
-  | 'pending'
-  | 'running'
-  | 'won'
-  | 'aborted'
-  | 'overtaken';
+  'pending' | 'running' | 'won' | 'aborted' | 'overtaken';
 
 /**
  * Returns a promise which completes either when the input promise does or, if

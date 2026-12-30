@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://forge.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
   },
   "description": "Standard library",
   "keywords": [
@@ -24,7 +24,7 @@
     "clean": "rm -rf lib node_modules out",
     "fix": "prettier --write",
     "prepare": "pnpm run build && inlinable r",
-    "test": "vitest",
+    "test": "vitest --config ../../../vitest.config.ts",
     "watch": "tsc -b -w src test"
   },
   "dependencies": {
@@ -43,6 +43,6 @@
     "@mtth/inlinable": "workspace:*",
     "@opentelemetry/api": "~1.9.0",
     "@opentelemetry/sdk-trace-node": "^2.5.1",
-    "@types/luxon": "^3.7.1"
+    "@types/luxon": "^3.7.6"
   }
 }

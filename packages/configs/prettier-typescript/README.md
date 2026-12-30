@@ -1,20 +1,20 @@
-# Prettier TypeScript configuration
+# Prettier configuration
 
-Shared prettier configuration for TypeScript projects.
-
-## Quickstart
+Install the preset and Prettier as development dependencies.
 
 ```sh
-$ npm i @mtth/prettier-typescript
+pnpm add -D prettier@3 @mtth/prettier-typescript
 ```
 
-Then, inside `package.json`:
+Reference the preset in `package.json`.
 
 ```json
 {
- "prettier": "@mtth/prettier-typescript"
+  "prettier": "@mtth/prettier-typescript"
 }
 ```
 
-More information:
-https://prettier.io/docs/en/configuration.html#sharing-configurations
+Remove any top-level `parser` override when migrating. Prettier infers Babel
+for JavaScript, TypeScript for `.ts` and `.d.ts`, and JSON for ordinary
+`.json` files. For stdin pass `--stdin-filepath` with the original filename.
+Run `pnpm exec prettier --check .` and review formatting changes separately.

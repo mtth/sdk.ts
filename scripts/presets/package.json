@@ -1,0 +1,4 @@
+{
+  "private": true,
+  "prettier": "@mtth/prettier-typescript"
+}

@@ -1,7 +1,7 @@
 [tools]
 pre-commit = "latest"
 node = "24"
-pnpm = "latest"
+pnpm = "12.31.0"
 
 [settings]
 experimental = true

@@ -39,13 +39,10 @@ export interface EventListeners {
 }
 
 type EventNamesFor<O extends EventListenersFor<O>> =
-  | (keyof O & EventName)
-  | 'error';
+  (keyof O & EventName) | 'error';
 
 type InternalEventNames =
-  | typeof events.errorMonitor
-  | 'newListener'
-  | 'removeListener';
+  typeof events.errorMonitor | 'newListener' | 'removeListener';
 
 type EventListenerFor<
   O extends EventListenersFor<O>,

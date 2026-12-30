@@ -4,7 +4,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://forge.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
   },
   "author": "Matthieu Monsch <mtth@apache.org>",
   "license": "UNLICENSED",
@@ -19,18 +19,14 @@
     "@mtth/eslint-plugin": "workspace:*",
     "@mtth/prettier-typescript": "workspace:*",
     "@mtth/tsconfig": "workspace:*",
-    "@types/node": "^24.10.13",
-    "@vitest/coverage-v8": "^4.0.18",
-    "eslint": "^10.0.0",
-    "prettier": "^3.8.1",
-    "ts-essentials": "^10.1.1",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "ts-essentials": "^10.2.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "prettier": "@mtth/prettier-typescript",
-  "pnpm": {
-    "overrides": {
-      "minimatch": ">=10.2.1"
-    }
-  }
+  "packageManager": "pnpm@12.31.0"
 }

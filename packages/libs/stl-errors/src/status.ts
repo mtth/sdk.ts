@@ -211,10 +211,9 @@ export type StatusErrorFactory = <E extends Error>(
 ) => StatusError<E>;
 
 export type StatusErrorFactories = {
-  readonly [K in Exclude<
-    ErrorStatus,
-    'UNKNOWN'
-  > as ConstantToCamelCase<K>]: StatusErrorFactory;
+  readonly [
+    K in Exclude<ErrorStatus, 'UNKNOWN'> as ConstantToCamelCase<K>
+  ]: StatusErrorFactory;
 };
 
 /** Type-level case-change from `CONSTANT_CASE` to `camelCase`. */

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://forge.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
   },
   "description": "Shared linting config",
   "keywords": [
@@ -15,17 +15,18 @@
   "exports": "./index.js",
   "dependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.9.0",
-    "@typescript-eslint/parser": "^8.56.0",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@typescript-eslint/parser": "^8.79.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "typescript-eslint": "^8.56.0"
+    "typescript-eslint": "^8.79.0"
   },
   "peerDependencies": {
-    "eslint": "^10.0.0"
+    "eslint": "^10.0.0",
+    "typescript": ">=4.8.4 <6.1.0"
   },
   "devDependencies": {
-    "eslint": "^10.0.0",
-    "typescript": "^5.9.3"
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3"
   }
 }

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "repository": {
     "type": "git",
-    "url": "git+https://forge.mtth.dev/mtth/sdk.ts.git"
+    "url": "git+https://forge.tools.mtth.dev/mtth/sdk.ts.git"
   },
   "description": "JavaScript code inlining utilities",
   "keywords": [
@@ -24,7 +24,7 @@
     "clean": "rm -rf lib node_modules out $(find test -name '*.actual.*')",
     "fix": "prettier --write",
     "prepare": "pnpm run build",
-    "test": "vitest",
+    "test": "vitest --config ../../../vitest.config.ts",
     "watch": "tsc -b -w src test"
   },
   "dependencies": {
@@ -39,6 +39,6 @@
     "recast": "^0.23.11"
   },
   "devDependencies": {
-    "ts-essentials": "^10.1.1"
+    "ts-essentials": "^10.2.1"
   }
 }

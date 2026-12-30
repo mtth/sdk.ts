@@ -79,11 +79,7 @@ export interface BindableListeners {
 }
 
 export type BindableStatus =
-  | 'unbound'
-  | 'binding'
-  | 'bound'
-  | 'unbinding'
-  | 'error';
+  'unbound' | 'binding' | 'bound' | 'unbinding' | 'error';
 
 const isBindableMarker = '@mtth/stl-utils/bindable:isBindable+v1' as const;
 

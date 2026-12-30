@@ -1,0 +1,9 @@
+{
+  "extends": "@mtth/tsconfig",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "skipLibCheck": false
+  },
+  "include": ["types/**/*.ts"]
+}
